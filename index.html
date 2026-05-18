@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SENTINEL.AI | AI Threat Detection</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;family=Open+Sans:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#8b947a",
+                      "primary": "#e3ffb8",
+                      "on-surface-variant": "#c1caae",
+                      "on-tertiary-fixed": "#201537",
+                      "inverse-surface": "#dae3f6",
+                      "on-secondary-fixed": "#0e1c31",
+                      "on-primary-container": "#436900",
+                      "secondary-fixed-dim": "#bac7e3",
+                      "secondary-container": "#3a475f",
+                      "inverse-primary": "#436900",
+                      "outline-variant": "#414a34",
+                      "error": "#ffb4ab",
+                      "on-secondary": "#243147",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#17202e",
+                      "inverse-on-surface": "#283140",
+                      "primary-fixed": "#a8f91a",
+                      "tertiary-fixed-dim": "#cec0ec",
+                      "secondary-fixed": "#d6e3ff",
+                      "on-surface": "#dae3f6",
+                      "surface-container-highest": "#2c3544",
+                      "on-tertiary-fixed-variant": "#4c4165",
+                      "surface-bright": "#313a49",
+                      "error-container": "#93000a",
+                      "secondary": "#bac7e3",
+                      "surface-container-high": "#212a39",
+                      "primary-fixed-dim": "#91db00",
+                      "on-tertiary": "#352b4e",
+                      "surface-container-low": "#131c2a",
+                      "surface-dim": "#0a1421",
+                      "surface-tint": "#91db00",
+                      "on-background": "#dae3f6",
+                      "on-error": "#690005",
+                      "surface": "#0a1421",
+                      "tertiary": "#faf3ff",
+                      "on-secondary-container": "#a8b5d1",
+                      "on-primary": "#213600",
+                      "primary-container": "#9fef00",
+                      "tertiary-container": "#e1d2ff",
+                      "surface-container-lowest": "#060e1c",
+                      "tertiary-fixed": "#e9ddff",
+                      "background": "#0a1421",
+                      "on-primary-fixed-variant": "#324f00",
+                      "on-tertiary-container": "#64587f",
+                      "surface-variant": "#2c3544",
+                      "on-primary-fixed": "#111f00",
+                      "on-secondary-fixed-variant": "#3a475f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "48px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin-mobile": "16px",
+                      "container-max": "1440px"
+              },
+              "fontFamily": {
+                      "code-technical": ["JetBrains Mono"],
+                      "headline-h1": ["Hanken Grotesk"],
+                      "headline-h3": ["Hanken Grotesk"],
+                      "headline-h2": ["Hanken Grotesk"],
+                      "label-caps": ["JetBrains Mono"],
+                      "body-main": ["Open Sans"],
+                      "headline-h1-mobile": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "code-technical": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-h1": ["60px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                      "headline-h3": ["20px", {"lineHeight": "1.4", "fontWeight": "700"}],
+                      "headline-h2": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500"}],
+                      "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-main": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-h1-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            background-color: #141D2B;
+            color: #A4B1CD;
+        }
+        .technical-grid {
+            background-image: radial-gradient(#263243 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-main text-body-main">
+<!-- TopAppBar -->
+<header class="h-[85px] w-full sticky top-0 bg-surface-dim border-b border-outline-variant z-50">
+<div class="flex justify-between items-center h-full max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-2 cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-headline-h3 text-headline-h3 font-bold text-primary tracking-tighter">SENTINEL.AI</span>
+</div>
+<!-- Desktop Nav -->
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-primary font-bold font-label-caps text-label-caps hover:text-primary transition-colors duration-200" href="#">NETWORK</a>
+<a class="text-secondary hover:text-primary font-label-caps text-label-caps transition-colors duration-200" href="#">INTELLIGENCE</a>
+<a class="text-secondary hover:text-primary font-label-caps text-label-caps transition-colors duration-200" href="#">PROTOCOLS</a>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-[4px] font-label-caps text-label-caps font-bold hover:opacity-90 transition-all">ACCESS TERMINAL</button>
+</nav>
+<!-- Mobile Menu -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative overflow-hidden technical-grid min-h-[707px] flex items-center pt-24 pb-32">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-background/50 to-background"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 bg-primary-container/10 border border-primary/20 rounded-[2px] mb-8">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-code-technical text-code-technical text-primary tracking-wider">SYSTEM STATUS: ACTIVE</span>
+</div>
+<h1 class="font-headline-h1-mobile md:font-headline-h1 text-headline-h1-mobile md:text-headline-h1 text-on-surface mb-6 leading-tight">
+                        VIGILANCE AT THE EDGE OF INTELLIGENCE
+                    </h1>
+<p class="font-body-main text-body-main text-secondary max-w-xl mb-10 text-lg">
+                        Real-time neural threat detection for progressive digital infrastructure. Secure your perimeter with autonomous security protocols.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="h-[44px] px-8 bg-primary-container text-on-primary-container rounded-[4px] font-label-caps text-label-caps font-bold hover:brightness-110 transition-all uppercase tracking-widest flex items-center justify-center gap-2">
+                            DEPLOY SENTINEL
+                            <span class="material-symbols-outlined text-[18px]">terminal</span>
+</button>
+<button class="h-[44px] px-8 border border-secondary text-secondary rounded-[4px] font-label-caps text-label-caps font-bold hover:bg-secondary/10 transition-all uppercase tracking-widest flex items-center justify-center gap-2">
+                            PROTOCOL SPECS
+                            <span class="material-symbols-outlined text-[18px]">description</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Hero Image/Graphic -->
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-1/2 h-full hidden lg:block opacity-40">
+<div class="w-full h-full relative">
+<div class="absolute inset-0 bg-gradient-to-l from-background to-transparent z-10"></div>
+<img alt="Cybersecurity Visualization" class="w-full h-full object-cover" data-alt="A futuristic, high-tech cybersecurity command interface displaying complex data visualizations and network nodes. The scene is dominated by deep navy and slate tones with sharp, neon lime-green data points and connecting lines. The lighting is low-key, emphasizing the glowing technical elements in a dark, clinical digital environment. Thin grid lines and floating holographic UI elements create a sense of advanced artificial intelligence monitoring a global network." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaaIrILHAd5kigPlaywAA5Q4hqWh7_5pD4GWxSmPlm6OfMy6IqcdMmSc9KIgAuBzVS9LRQNRXC7ttqTzMDdzXBtmknypJPy3MaxbtzuW3QBVkF74T3oooq4JaFSG0q3xVtJllOP6TzqiJ-keByVhbjUMqa5O6OZhFffwibUTyPKm1Wpb5knbUhQzOsE1jMHGb2VszmLRRklPlMG1mXU-wSWUyitPTljMul8njQTj9_z0wAF2mzpae3BMID60JTDK5RPZp8aDatETE"/>
+</div>
+</div>
+</section>
+<!-- Feature Cards -->
+<section class="py-24 bg-surface-container-lowest">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-16">
+<span class="font-code-technical text-code-technical text-primary uppercase tracking-[0.2em] block mb-2">Capabilities</span>
+<h2 class="font-headline-h2 text-headline-h2 text-on-surface">Advanced Defense Matrix</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="group bg-transparent border border-[#263243] rounded-[8px] p-6 hover:border-primary/50 transition-colors duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-[4px] flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary">psychology</span>
+</div>
+<h3 class="font-headline-h3 text-headline-h3 text-on-surface mb-3">Neural Analysis</h3>
+<p class="text-secondary font-body-main">Deep packet inspection via proprietary AI models. Identify anomalies before they manifest into system breaches.</p>
+<div class="mt-8 pt-6 border-t border-[#263243] flex justify-between items-center">
+<span class="font-code-technical text-[11px] text-primary/60 tracking-tighter">MODEL_V4.2</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_forward</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group bg-transparent border border-[#263243] rounded-[8px] p-6 hover:border-primary/50 transition-colors duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-[4px] flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary">hub</span>
+</div>
+<h3 class="font-headline-h3 text-headline-h3 text-on-surface mb-3">Edge Defense</h3>
+<p class="text-secondary font-body-main">Decentralized security nodes providing zero-latency protection across your entire globally distributed network.</p>
+<div class="mt-8 pt-6 border-t border-[#263243] flex justify-between items-center">
+<span class="font-code-technical text-[11px] text-primary/60 tracking-tighter">NODE_GLOBAL</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_forward</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group bg-transparent border border-[#263243] rounded-[8px] p-6 hover:border-primary/50 transition-colors duration-300">
+<div class="w-12 h-12 bg-primary/10 rounded-[4px] flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-primary">fact_check</span>
+</div>
+<h3 class="font-headline-h3 text-headline-h3 text-on-surface mb-3">Protocol Audits</h3>
+<p class="text-secondary font-body-main">Continuous compliance and vulnerability mapping. Automate your reporting for SOC2 and ISO compliance.</p>
+<div class="mt-8 pt-6 border-t border-[#263243] flex justify-between items-center">
+<span class="font-code-technical text-[11px] text-primary/60 tracking-tighter">AUDIT_AUTO</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats / CTA Strip -->
+<section class="py-12 border-y border-outline-variant bg-surface-dim">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-wrap justify-between items-center gap-base md:gap-gutter">
+<div class="flex-1 min-w-[200px] text-center md:text-left">
+<div class="font-headline-h3 text-primary">99.99%</div>
+<div class="font-label-caps text-label-caps text-secondary opacity-60">UPTIME DEFENSE</div>
+</div>
+<div class="flex-1 min-w-[200px] text-center md:text-left">
+<div class="font-headline-h3 text-primary">&lt;1.2MS</div>
+<div class="font-label-caps text-label-caps text-secondary opacity-60">RESPONSE LATENCY</div>
+</div>
+<div class="flex-1 min-w-[200px] text-center md:text-left">
+<div class="font-headline-h3 text-primary">14.2PB</div>
+<div class="font-label-caps text-label-caps text-secondary opacity-60">DAILY SCANNED DATA</div>
+</div>
+<div class="flex-1 min-w-[200px] text-center md:text-right">
+<button class="bg-transparent border border-primary text-primary px-6 py-2 rounded-[4px] font-label-caps text-label-caps hover:bg-primary/10 transition-all">VIEW LIVE NETWORK</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-base bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-center gap-gutter max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-12">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[24px]">security</span>
+<span class="font-headline-h3 text-headline-h3 text-primary">SENTINEL.AI</span>
+</div>
+<p class="text-secondary text-[13px] opacity-60 max-w-xs">
+                    Advanced autonomous security for modern digital infrastructures. Vigilance secured through neural intelligence.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8 md:gap-12">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Network</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Intelligence</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Protocols</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Compliance</a>
+</div>
+<div class="flex flex-col items-center md:items-end gap-4">
+<div class="font-label-caps text-label-caps text-secondary dark:text-secondary">© 2024 SENTINEL AI. VIGILANCE SECURED.</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">shield_with_heart</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">monitoring</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary transition-colors">cloud_done</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
